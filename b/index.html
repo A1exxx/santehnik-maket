@@ -77,6 +77,8 @@ h2{font:700 clamp(40px,5vw,76px)/.95 var(--display);letter-spacing:-.005em;text-
 .sec-h p{color:var(--text2);max-width:26em}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,23vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,(100vw - 1280px)/2) 8px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
+.rail{scroll-padding-inline:max(16px,(100vw - 1280px)/2)}
+.sec-h > div > p{margin-top:14px}
 .card{position:relative;aspect-ratio:3/4.1;border-radius:14px;overflow:hidden;scroll-snap-align:start;text-decoration:none;background:var(--bg2)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,22,0) 40%,rgba(18,20,22,.92))}
@@ -246,6 +248,11 @@ ul{padding:0;list-style:none}
 .mrow span{color:var(--muted)}
 .mbody p{margin-top:12px;font-size:15px;color:var(--text2)}
 .mbody p span{display:block;color:var(--muted);margin-bottom:2px}
+
+/* мастера: лента вбок */
+.mrail{grid-auto-columns:clamp(300px,30vw,390px)}
+.mrail .mcard{scroll-snap-align:start}
+@media (max-width:700px){.mrail{grid-auto-columns:84%}}
 
 /* отзывы */
 .rsum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px;font-size:15px;color:var(--text2)}
@@ -418,7 +425,7 @@ footer.foot .logo:hover{color:var(--text)}
 <header class="head" data-head>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Сантехник Рядом, на главную"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 10.5 2 16.2A8 8 0 0 0 18 16.2C18 10.5 10 1 10 1Z" fill="#E9A23B"/></svg>Сантехник Рядом</a>
-    <nav class="nav" aria-label="Разделы"><a href="#uslugi">Что починим</a><a href="#ceny">Цены</a><a href="#kak">Как работаем</a><a href="#mastera">Мастера</a><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#rayony">Районы</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="#mastera">Мастера</a><a href="#kak">Как работаем</a><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#rayony">Районы</a><a href="#uslugi">Что починим</a><a href="#ceny">Цены</a></nav>
     <div class="head-r">
       <a class="tel" href="tel:+74950000000">+7 (495) 000-00-00</a>
       <a class="btn btn-amber" href="#zayavka">Вызвать мастера</a>
@@ -449,60 +456,32 @@ footer.foot .logo:hover{color:var(--text)}
   </div>
 </section>
 
-<section class="sec" id="uslugi">
+<section class="sec" id="mastera">
   <div class="wrap sec-h" data-rise>
-    <h2>Что починим сегодня</h2>
+    <div><h2>Мастера, которые к вам приедут</h2><p>В штате 24 сантехника. Новый мастер сначала работает в паре со старшим и только потом выезжает один.</p></div>
     <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Назад">‹</button><button type="button" data-rail="1" aria-label="Дальше">›</button></div>
   </div>
-  <div class="rail" data-rise>
-    <a class="card" href="#zayavka"><img src="../img/svc-protechka-s.webp" alt="Капает из крана" loading="lazy"><div><h3>Течёт кран или труба</h3><p>гарантия до 3 лет <b>от 490 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-zasor-s.webp" alt="Слив раковины" loading="lazy"><div><h3>Засор раковины или ванны</h3><p>тросом или водой <b>от 790 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-smesitel-s.webp" alt="Смеситель" loading="lazy"><div><h3>Смеситель на кухне или в ванной</h3><p>сегодня <b>от 900 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-unitaz-s.webp" alt="Подвесной унитаз" loading="lazy"><div><h3>Унитаз и инсталляция</h3><p>с вывозом старого <b>от 2 000 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-truby-s.webp" alt="Коллектор и трубы" loading="lazy"><div><h3>Замена труб</h3><p>за точку <b>от 990 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-kotel-s.webp" alt="Водонагреватель" loading="lazy"><div><h3>Водонагреватель</h3><p>установка <b>от 2 500 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/svc-kanal-s.webp" alt="Вода уходит в слив" loading="lazy"><div><h3>Прочистка канализации</h3><p>тросом <b>от 1 490 ₽</b></p></div></a>
-    <a class="card" href="#zayavka"><img src="../img/valve-s.webp" alt="Мастер меняет запорный кран" loading="lazy"><div><h3>Счётчики и фильтры</h3><p>установка <b>от 1 200 ₽</b></p></div></a>
-  </div>
-</section>
-
-<section class="sec tight" id="ceny">
-  <div class="wrap price">
-    <div data-rise>
-      <h2>Цена до начала работы</h2>
-      <p class="big">Мастер смотрит и называет сумму. Пока вы не согласились, работа не начинается.</p>
-      <p>Детали мастер покупает по чеку или вы берёте сами. Если после осмотра откажетесь, выезд бесплатный.</p>
-    </div>
-    <div class="menu" data-rise>
-      <h3>Аварии</h3>
-      <ul>
-        <li><span>Устранение протечки соединения</span><i></i><b>от 490 ₽</b></li>
-        <li><span>Засор раковины или ванны</span><i></i><b>от 790 ₽</b></li>
-        <li><span>Механическая прочистка тросом</span><i></i><b>от 1 490 ₽</b></li>
-        <li><span>Гидродинамическая прочистка</span><i></i><b>от 3 500 ₽</b></li>
-      </ul>
-      <h3>Установка</h3>
-      <ul>
-        <li><span>Замена смесителя на кухне или в ванной</span><i></i><b>от 900 ₽</b></li>
-        <li><span>Установка напольного унитаза</span><i></i><b>от 2 000 ₽</b></li>
-        <li><span>Инсталляция с подвесным унитазом</span><i></i><b>от 5 500 ₽</b></li>
-        <li><span>Накопительный водонагреватель</span><i></i><b>от 2 500 ₽</b></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap">
-    <details class="full">
-      <summary><span class="t-open">Показать все цены</span><span class="t-close">Скрыть цены</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="pl-note">Это цена работы. Материалы оплачиваются отдельно, а точную сумму мастер называет после осмотра, до начала работ.</p>
-      <div class="pl">
-        <div class="menu"><h3>Смесители</h3><ul><li><span>Замена смесителя на кухне или в ванной</span><i></i><b>от 900 ₽</b></li><li><span>Смеситель с гигиеническим душем</span><i></i><b>от 1 500 ₽</b></li><li><span>Замена картриджа или кран-буксы</span><i></i><b>от 600 ₽</b></li><li><span>Замена гибкой подводки</span><i></i><b>от 500 ₽</b></li></ul></div>
-        <div class="menu"><h3>Засоры</h3><ul><li><span>Засор раковины или ванны</span><i></i><b>от 790 ₽</b></li><li><span>Засор унитаза</span><i></i><b>от 990 ₽</b></li><li><span>Засор на лежаке в квартире</span><i></i><b>от 1 290 ₽</b></li><li><span>Чистка сифона</span><i></i><b>от 500 ₽</b></li></ul></div>
-        <div class="menu"><h3>Унитаз и инсталляция</h3><ul><li><span>Установка напольного унитаза</span><i></i><b>от 2 000 ₽</b></li><li><span>Инсталляция с подвесным унитазом</span><i></i><b>от 5 500 ₽</b></li><li><span>Ремонт бачка</span><i></i><b>от 790 ₽</b></li><li><span>Замена гофры</span><i></i><b>от 700 ₽</b></li></ul></div>
-        <div class="menu"><h3>Трубы и счётчики</h3><ul><li><span>Замена труб водоснабжения, за точку</span><i></i><b>от 990 ₽</b></li><li><span>Замена канализационных труб, за точку</span><i></i><b>от 890 ₽</b></li><li><span>Замена стояка</span><i></i><b>от 4 500 ₽</b></li><li><span>Установка фильтров и счётчиков</span><i></i><b>от 1 200 ₽</b></li></ul></div>
-        <div class="menu"><h3>Протечки</h3><ul><li><span>Устранение протечки соединения</span><i></i><b>от 490 ₽</b></li><li><span>Замена крана на вводе</span><i></i><b>от 1 200 ₽</b></li><li><span>Замена прокладок и уплотнений</span><i></i><b>от 490 ₽</b></li><li><span>Герметизация ванны или поддона</span><i></i><b>от 900 ₽</b></li></ul></div>
-        <div class="menu"><h3>Водонагреватели и канализация</h3><ul><li><span>Накопительный водонагреватель</span><i></i><b>от 2 500 ₽</b></li><li><span>Замена ТЭНа или анода</span><i></i><b>от 1 500 ₽</b></li><li><span>Механическая прочистка тросом</span><i></i><b>от 1 490 ₽</b></li><li><span>Гидродинамическая прочистка</span><i></i><b>от 3 500 ₽</b></li></ul></div>
-      </div>
-    </details>
+  <div class="rail mrail" data-rise>
+    <article class="mcard">
+      <div class="mtop"><img src="../img/m-blue-s.webp" alt="Дмитрий Соколов в рабочей форме" loading="lazy"><div class="mstat"><div><b>52</b><span>отзыва</span></div><div><b>11</b><span>лет работает</span></div></div></div>
+      <div class="mbody"><h3>Дмитрий Соколов</h3><div class="mrow"><span>Оценка</span>4,9 из 5</div><div class="mrow"><span>Возраст</span>38 лет</div><div class="mrow"><span>Специализация</span>Сантехник-монтажник</div><p><span>О себе</span>Ставит инсталляции и разводит трубы в новостройках. До нас шесть лет работал в монтажной бригаде.</p></div>
+    </article>
+    <article class="mcard">
+      <div class="mtop"><img src="../img/m-old-s.webp" alt="Виктор Ильин за работой" loading="lazy"><div class="mstat"><div><b>31</b><span>отзыв</span></div><div><b>30</b><span>лет работает</span></div></div></div>
+      <div class="mbody"><h3>Виктор Ильин</h3><div class="mrow"><span>Оценка</span>5,0 из 5</div><div class="mrow"><span>Возраст</span>57 лет</div><div class="mrow"><span>Специализация</span>Старший мастер</div><p><span>О себе</span>Двадцать лет проработал в обслуживании жилых домов. Берёт сложные случаи: старые стояки, чугун, дома без ремонта.</p></div>
+    </article>
+    <article class="mcard">
+      <div class="mtop"><img src="../img/m-smile-s.webp" alt="Алексей Петров в комбинезоне" loading="lazy"><div class="mstat"><div><b>64</b><span>отзыва</span></div><div><b>9</b><span>лет работает</span></div></div></div>
+      <div class="mbody"><h3>Алексей Петров</h3><div class="mrow"><span>Оценка</span>4,8 из 5</div><div class="mrow"><span>Возраст</span>34 года</div><div class="mrow"><span>Специализация</span>Аварийный выезд</div><p><span>О себе</span>Выезжает на протечки и засоры, в том числе ночью. Всегда показывает, что сломалось, прежде чем менять.</p></div>
+    </article>
+    <article class="mcard">
+      <div class="mtop"><img src="../img/m-pipe-s.webp" alt="Сергей Кузнецов подключает шланг" loading="lazy"><div class="mstat"><div><b>27</b><span>отзывов</span></div><div><b>6</b><span>лет работает</span></div></div></div>
+      <div class="mbody"><h3>Сергей Кузнецов</h3><div class="mrow"><span>Оценка</span>4,9 из 5</div><div class="mrow"><span>Возраст</span>29 лет</div><div class="mrow"><span>Специализация</span>Засоры и канализация</div><p><span>О себе</span>Прочищает канализацию тросом и водой под давлением. Перед уходом проливает слив и смотрит, как уходит вода.</p></div>
+    </article>
+    <article class="mcard">
+      <div class="mtop"><img src="../img/m-pump-s.webp" alt="Игорь Мельников ремонтирует насос" loading="lazy"><div class="mstat"><div><b>40</b><span>отзывов</span></div><div><b>16</b><span>лет работает</span></div></div></div>
+      <div class="mbody"><h3>Игорь Мельников</h3><div class="mrow"><span>Оценка</span>4,9 из 5</div><div class="mrow"><span>Возраст</span>49 лет</div><div class="mrow"><span>Специализация</span>Водонагреватели и насосы</div><p><span>О себе</span>Ставит и чинит бойлеры, насосы и фильтры. Если деталь можно отремонтировать, сначала предлагает ремонт, а не замену.</p></div>
+    </article>
   </div>
 </section>
 
@@ -544,26 +523,6 @@ footer.foot .logo:hover{color:var(--text)}
         <p>Круглосуточно, без выходных</p>
         <div class="msg"><a class="btn btn-ghost" href="#"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-ghost" href="#"><svg class="ico"><use href="#i-max"/></svg>MAX</a></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight" id="mastera">
-  <div class="wrap">
-    <div class="sec-h" data-rise><h2>Мастера, которые к вам приедут</h2><p>В штате 24 сантехника. Новый мастер сначала работает в паре со старшим и только потом выезжает один.</p></div>
-    <div class="mgrid">
-      <article class="mcard" data-rise>
-        <div class="mtop"><img src="../img/m-blue-s.webp" alt="Дмитрий Соколов в рабочей форме" loading="lazy"><div class="mstat"><div><b>52</b><span>вызова за месяц</span></div><div><b>11</b><span>лет опыта</span></div></div></div>
-        <div class="mbody"><h3>Дмитрий Соколов</h3><div class="mrow"><span>Возраст</span>38 лет</div><div class="mrow"><span>Специализация</span>Сантехник-монтажник</div><p><span>О себе</span>Ставит инсталляции и разводит трубы в новостройках. До нас шесть лет работал в монтажной бригаде.</p></div>
-      </article>
-      <article class="mcard" data-rise>
-        <div class="mtop"><img src="../img/m-old-s.webp" alt="Виктор Ильин за работой" loading="lazy"><div class="mstat"><div><b>31</b><span>вызов за месяц</span></div><div><b>30</b><span>лет опыта</span></div></div></div>
-        <div class="mbody"><h3>Виктор Ильин</h3><div class="mrow"><span>Возраст</span>57 лет</div><div class="mrow"><span>Специализация</span>Старший мастер</div><p><span>О себе</span>Двадцать лет проработал в обслуживании жилых домов. Берёт сложные случаи: старые стояки, чугун, дома без ремонта.</p></div>
-      </article>
-      <article class="mcard" data-rise>
-        <div class="mtop"><img src="../img/m-smile-s.webp" alt="Алексей Петров в комбинезоне" loading="lazy"><div class="mstat"><div><b>64</b><span>вызова за месяц</span></div><div><b>9</b><span>лет опыта</span></div></div></div>
-        <div class="mbody"><h3>Алексей Петров</h3><div class="mrow"><span>Возраст</span>34 года</div><div class="mrow"><span>Специализация</span>Аварийный выезд</div><p><span>О себе</span>Выезжает на протечки и засоры, в том числе ночью. Всегда показывает, что сломалось, прежде чем менять.</p></div>
-      </article>
     </div>
   </div>
 </section>
@@ -685,6 +644,65 @@ footer.foot .logo:hover{color:var(--text)}
   </div>
 </section>
 
+<section class="sec tight" id="uslugi">
+  <div class="wrap sec-h" data-rise>
+    <h2>Что починим сегодня</h2>
+    <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Назад">‹</button><button type="button" data-rail="1" aria-label="Дальше">›</button></div>
+  </div>
+  <div class="rail" data-rise>
+    <a class="card" href="#zayavka"><img src="../img/svc-protechka-s.webp" alt="Капает из крана" loading="lazy"><div><h3>Течёт кран или труба</h3><p>гарантия до 3 лет <b>от 490 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-zasor-s.webp" alt="Слив раковины" loading="lazy"><div><h3>Засор раковины или ванны</h3><p>тросом или водой <b>от 790 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-smesitel-s.webp" alt="Смеситель" loading="lazy"><div><h3>Смеситель на кухне или в ванной</h3><p>сегодня <b>от 900 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-unitaz-s.webp" alt="Подвесной унитаз" loading="lazy"><div><h3>Унитаз и инсталляция</h3><p>с вывозом старого <b>от 2 000 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-truby-s.webp" alt="Коллектор и трубы" loading="lazy"><div><h3>Замена труб</h3><p>за точку <b>от 990 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-kotel-s.webp" alt="Водонагреватель" loading="lazy"><div><h3>Водонагреватель</h3><p>установка <b>от 2 500 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/svc-kanal-s.webp" alt="Вода уходит в слив" loading="lazy"><div><h3>Прочистка канализации</h3><p>тросом <b>от 1 490 ₽</b></p></div></a>
+    <a class="card" href="#zayavka"><img src="../img/valve-s.webp" alt="Мастер меняет запорный кран" loading="lazy"><div><h3>Счётчики и фильтры</h3><p>установка <b>от 1 200 ₽</b></p></div></a>
+  </div>
+</section>
+
+
+<section class="sec tight" id="ceny">
+  <div class="wrap price">
+    <div data-rise>
+      <h2>Цена до начала работы</h2>
+      <p class="big">Мастер смотрит и называет сумму. Пока вы не согласились, работа не начинается.</p>
+      <p>Детали мастер покупает по чеку или вы берёте сами. Если после осмотра откажетесь, выезд бесплатный.</p>
+    </div>
+    <div class="menu" data-rise>
+      <h3>Аварии</h3>
+      <ul>
+        <li><span>Устранение протечки соединения</span><i></i><b>от 490 ₽</b></li>
+        <li><span>Засор раковины или ванны</span><i></i><b>от 790 ₽</b></li>
+        <li><span>Механическая прочистка тросом</span><i></i><b>от 1 490 ₽</b></li>
+        <li><span>Гидродинамическая прочистка</span><i></i><b>от 3 500 ₽</b></li>
+      </ul>
+      <h3>Установка</h3>
+      <ul>
+        <li><span>Замена смесителя на кухне или в ванной</span><i></i><b>от 900 ₽</b></li>
+        <li><span>Установка напольного унитаза</span><i></i><b>от 2 000 ₽</b></li>
+        <li><span>Инсталляция с подвесным унитазом</span><i></i><b>от 5 500 ₽</b></li>
+        <li><span>Накопительный водонагреватель</span><i></i><b>от 2 500 ₽</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <details class="full">
+      <summary><span class="t-open">Показать все цены</span><span class="t-close">Скрыть цены</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <p class="pl-note">Это цена работы. Материалы оплачиваются отдельно, а точную сумму мастер называет после осмотра, до начала работ.</p>
+      <div class="pl">
+        <div class="menu"><h3>Смесители</h3><ul><li><span>Замена смесителя на кухне или в ванной</span><i></i><b>от 900 ₽</b></li><li><span>Смеситель с гигиеническим душем</span><i></i><b>от 1 500 ₽</b></li><li><span>Замена картриджа или кран-буксы</span><i></i><b>от 600 ₽</b></li><li><span>Замена гибкой подводки</span><i></i><b>от 500 ₽</b></li></ul></div>
+        <div class="menu"><h3>Засоры</h3><ul><li><span>Засор раковины или ванны</span><i></i><b>от 790 ₽</b></li><li><span>Засор унитаза</span><i></i><b>от 990 ₽</b></li><li><span>Засор на лежаке в квартире</span><i></i><b>от 1 290 ₽</b></li><li><span>Чистка сифона</span><i></i><b>от 500 ₽</b></li></ul></div>
+        <div class="menu"><h3>Унитаз и инсталляция</h3><ul><li><span>Установка напольного унитаза</span><i></i><b>от 2 000 ₽</b></li><li><span>Инсталляция с подвесным унитазом</span><i></i><b>от 5 500 ₽</b></li><li><span>Ремонт бачка</span><i></i><b>от 790 ₽</b></li><li><span>Замена гофры</span><i></i><b>от 700 ₽</b></li></ul></div>
+        <div class="menu"><h3>Трубы и счётчики</h3><ul><li><span>Замена труб водоснабжения, за точку</span><i></i><b>от 990 ₽</b></li><li><span>Замена канализационных труб, за точку</span><i></i><b>от 890 ₽</b></li><li><span>Замена стояка</span><i></i><b>от 4 500 ₽</b></li><li><span>Установка фильтров и счётчиков</span><i></i><b>от 1 200 ₽</b></li></ul></div>
+        <div class="menu"><h3>Протечки</h3><ul><li><span>Устранение протечки соединения</span><i></i><b>от 490 ₽</b></li><li><span>Замена крана на вводе</span><i></i><b>от 1 200 ₽</b></li><li><span>Замена прокладок и уплотнений</span><i></i><b>от 490 ₽</b></li><li><span>Герметизация ванны или поддона</span><i></i><b>от 900 ₽</b></li></ul></div>
+        <div class="menu"><h3>Водонагреватели и канализация</h3><ul><li><span>Накопительный водонагреватель</span><i></i><b>от 2 500 ₽</b></li><li><span>Замена ТЭНа или анода</span><i></i><b>от 1 500 ₽</b></li><li><span>Механическая прочистка тросом</span><i></i><b>от 1 490 ₽</b></li><li><span>Гидродинамическая прочистка</span><i></i><b>от 3 500 ₽</b></li></ul></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+
 <section class="sec tight" id="zayavka">
   <div class="wrap">
     <div class="final" data-rise>
@@ -730,7 +748,7 @@ footer.foot .logo:hover{color:var(--text)}
 <script src="../shared.js"></script>
 <script>
 document.querySelectorAll('[data-rail]').forEach((b) => b.addEventListener('click', () => {
-  const r = document.querySelector('.rail');
+  const r = b.closest('section').querySelector('.rail');
   r.scrollBy({ left: Number(b.dataset.rail) * r.clientWidth * 0.8, behavior: 'smooth' });
 }));
 
