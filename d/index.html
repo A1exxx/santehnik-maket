@@ -133,7 +133,7 @@ form.is-ok [data-msg]{color:#9fe3b8}
 .rev p{font-size:16.5px}
 .rev footer{margin-top:16px;font-size:14.5px;color:var(--ink2)}
 
-.where{padding:clamp(72px,10vh,120px) 0;background:var(--paper);overflow:hidden}
+.where{padding:clamp(72px,10vh,120px) 0;background:var(--paper);color:var(--ink);overflow:hidden}
 .where h2{font-size:clamp(28px,3.4vw,48px);line-height:1.06;max-width:16em}
 .where .lead{margin-top:16px;color:var(--ink2);max-width:36em}
 .okr{display:flex;gap:28px;width:max-content;margin-top:44px;font:600 clamp(40px,7vw,104px)/1 "Unbounded",sans-serif;letter-spacing:-.04em;color:var(--ink);animation:marq2 70s linear infinite}
@@ -165,7 +165,6 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
 .final .btn{width:100%}
 
 .foot{background:#070d13;color:#8f9aa2;font-size:14px;padding:30px 0 40px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px}
 .dock{display:none}
 
 /* Без анимации: всё стоит на месте */
@@ -177,6 +176,157 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
 .static .cue{display:none}
 .static .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}
 .static .marq,.static .okr{animation:none;flex-wrap:wrap;width:auto}
+
+/* Блоки после сцены: прайс, способы вызова, мастера, отзывы, текст, округа */
+.xs{position:relative;padding:clamp(72px,10vh,120px) 0}
+.xs h2{font-size:clamp(28px,3.4vw,48px);line-height:1.06;max-width:16em}
+.xs .lead{margin-top:16px;max-width:36em;color:var(--ink2)}
+.xs.dk{background:var(--night);color:#eef2f4}
+.xs.dk2{background:var(--deep);color:#eef2f4}
+.xs.pp{background:var(--paper);color:var(--ink)}
+.xs.dk h2,.xs.dk2 h2{color:#fff}
+.xs.dk .lead,.xs.dk2 .lead{color:var(--mist)}
+.xi{width:18px;height:18px;flex:none}
+.xmore{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.xs ul,.xs ol{list-style:none;margin:0;padding:0}
+
+/* Прайс */
+.xp{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px;scroll-margin-top:90px}
+.xp.cut{max-height:340px;overflow:hidden}
+.xp.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(10,18,26,0),var(--night));pointer-events:none}
+.xg{background:var(--deep2);border-radius:26px;padding:28px 30px;box-shadow:0 0 0 1px var(--line-d)}
+.xg h3{font-size:19px;line-height:1.2;color:#fff;margin-bottom:10px}
+.xg li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:15.5px}
+.xg li:last-child{border-bottom:0}
+.xg li span{color:var(--mist)}
+.xg li b{white-space:nowrap;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Как вызвать мастера */
+.xw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.xway{display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:var(--marble);border-radius:26px;padding:30px 26px;box-shadow:0 0 0 1px var(--line)}
+.xway h3{font-size:20px;line-height:1.2}
+.xway p{font-size:15.5px;color:var(--ink2)}
+.xoff{display:inline-block;padding:8px 16px;border-radius:12px;background:var(--warm);color:var(--ink);font:600 15px/1.2 "Unbounded",system-ui,sans-serif;border:1.5px dashed rgba(14,21,27,.4)}
+.xway > .btn{margin-top:auto;width:100%}
+.xway form{width:100%;margin-top:auto}
+.xway .row{flex-direction:column;margin-top:0}
+.xway .btn{width:100%}
+.xway .inp{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.xway .chk,.xway [data-msg]{color:var(--ink2)}
+.xway form.is-err [data-msg]{color:#b3261e}
+.xway form.is-ok [data-msg]{color:#1c7a45}
+.xbig{font:600 clamp(19px,1.7vw,24px)/1.15 "Unbounded",system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.xmsg{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.xmsg a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.xmsg .tg{background:#2AABEE}
+.xmsg .mx{background:#6A4DF2}
+
+/* Мастера */
+.xmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.xm{display:flex;flex-direction:column;background:var(--deep2);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line-d)}
+.xmt{display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:240px}
+.xmt img{width:100%;height:240px;object-fit:cover;object-position:50% 18%}
+.xms{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:0 8px;text-align:center;background:var(--water);color:var(--ink)}
+.xms b{display:block;font:600 32px/1 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.xms span{display:block;margin-top:4px;font-size:12.5px;line-height:1.2}
+.xmb{padding:20px 24px 24px}
+.xmb h3{font-size:20px;line-height:1.2;color:#fff;margin-bottom:8px}
+.xmr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-d);font-size:14.5px;text-align:right}
+.xmr span{color:var(--mist);text-align:left}
+.xmb p{margin-top:12px;font-size:14.5px;color:#d5dde2}
+.xmb p span{display:block;color:var(--mist);margin-bottom:2px}
+
+/* Отзывы целиком */
+.revs.xtop{padding-top:clamp(72px,10vh,120px)}
+.xrw{margin-top:56px;scroll-margin-top:90px}
+.xrsum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
+.xrsum a{color:var(--ink);font-weight:600}
+.xstars{display:inline-flex;gap:2px;color:#e0a21b}
+.xstars svg{width:17px;height:17px}
+.xstars .off-s{color:#cfd5d9}
+.xrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.xrv{background:var(--paper);border-radius:24px;padding:24px 26px;box-shadow:0 0 0 1px var(--line)}
+.xrv[hidden]{display:none}
+.xrv header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.xrv header b{font:600 17px/1.2 "Unbounded",system-ui,sans-serif}
+.xrv time{margin-left:auto;font-size:13.5px;color:var(--ink2)}
+.xrv small{display:block;margin-top:2px;font-size:13.5px;color:var(--ink2)}
+.xrv p{margin-top:10px;font-size:16px}
+
+/* Текст про услуги */
+.xseo .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start}
+.xbody{position:relative;max-width:760px;scroll-margin-top:90px}
+.xbody p,.xbody li{color:var(--mist);font-size:16px}
+.xbody > p{margin-top:14px}
+.xbody h2{margin-bottom:6px}
+.xbody h3{font-size:clamp(19px,1.8vw,24px);line-height:1.2;color:#fff;margin:36px 0 12px}
+.xbody figure{margin:26px 0}
+.xbody figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
+.xbody figcaption{margin-top:8px;text-align:center;font-size:13px;color:#8b98a2}
+.xdl li{position:relative;padding-left:28px;margin-top:12px}
+.xdl li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--water)}
+.xdl b{display:block;color:#fff;font-weight:600}
+.xol{counter-reset:n}
+.xol li{counter-increment:n;position:relative;padding-left:44px;margin-top:12px}
+.xol li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--warm);color:var(--ink);display:grid;place-items:center;font:600 14px/1 "Unbounded",system-ui,sans-serif}
+.xsit h4{margin:22px 0 4px;font:600 17.5px/1.3 "Onest",system-ui,sans-serif;color:#fff}
+.xbody.cut{max-height:640px;overflow:hidden}
+.xbody.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(12,26,36,0),var(--deep))}
+.xseo .xtog{margin-top:20px}
+.xaside{position:sticky;top:110px;background:var(--deep2);border-radius:26px;padding:26px 24px 8px;box-shadow:0 0 0 1px var(--line-d)}
+.xaside div{margin-bottom:22px}
+.xaside b{display:block;font:600 30px/1 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;color:var(--water);font-variant-numeric:tabular-nums}
+.xaside span{display:block;margin-top:6px;font-size:14px;line-height:1.3;color:var(--mist)}
+
+/* Округа и метро */
+.xz{margin-top:48px}
+.xzs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xzs div{background:var(--marble);border-radius:22px;padding:22px;text-align:center}
+.xzs b{display:block;font:600 clamp(24px,2.6vw,36px)/1.1 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.xzs span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink2)}
+.xzg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;margin-top:18px;align-items:start}
+.xzo{background:var(--marble);border-radius:26px;padding:26px}
+.xzo h3{font-size:18px;line-height:1.3;margin-bottom:14px}
+.xzo h3.sub{margin-top:26px}
+.xchips{display:flex;flex-wrap:wrap;gap:8px}
+.xchips span{padding:9px 14px;border-radius:999px;background:#fff;font-size:14.5px;box-shadow:0 0 0 1px var(--line)}
+.xchips em{font-style:normal;color:var(--ink2)}
+.xzo .xn{margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.xsearch{width:100%;height:56px;border:0;border-radius:999px;padding:0 22px;font:500 16px/1 "Onest",system-ui,sans-serif;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.xsearch::placeholder{color:#7b858c}
+.xlines{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.xlines button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 12.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.xlines button i{width:9px;height:9px;border-radius:50%}
+.xlines button[aria-pressed=true]{background:var(--c);color:var(--fg,#fff);box-shadow:none}
+.xlines button[aria-pressed=true] i{background:currentColor!important}
+.xml{background:var(--marble);border-radius:26px;padding:22px 26px}
+.xml small{display:block;margin-bottom:10px;font-size:13px;color:var(--ink2)}
+.xscr{max-height:420px;overflow-y:auto;overscroll-behavior:contain}
+.xml ul{columns:2;column-gap:28px}
+.xml li{break-inside:avoid;display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px}
+.xml li i{width:9px;height:9px;border-radius:50%;flex:none}
+.xml li i+i{margin-left:-5px}
+.xnf{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;background:var(--night);color:#fff;border-radius:26px;padding:30px 34px}
+.xnf h3{font-size:clamp(19px,1.9vw,24px);line-height:1.2}
+.xnf p{margin-top:6px;font-size:15px;color:var(--mist)}
+
+/* Подвал */
+.foot .wrap{display:block}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{color:var(--water)}
+.f1{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px}
+.f1 h4{margin:0 0 12px;font:600 15px/1.3 "Unbounded",system-ui,sans-serif;color:#fff}
+.f1 ul{list-style:none;margin:0;padding:0}
+.f1 li{margin-bottom:8px}
+.f1 .pay{margin-top:18px;line-height:1.5}
+.f2{display:grid;grid-template-columns:1.3fr 1fr auto;gap:24px;align-items:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line-d)}
+.f2 .big{font:600 20px/1.2 "Unbounded",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.soc{display:flex;gap:10px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnink)}
+.soc a:hover{background:#fff;color:var(--btnink)}
+.soc svg{width:21px;height:21px}
+.f3{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-d);font-size:13px;color:#6f7b84}
+.f3 a{color:#aab4bb;text-decoration:underline}
 
 @media (max-width:1000px){
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -224,10 +374,55 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
 @media (max-width:900px) and (max-height:720px){
   .say p{display:none}
 }
+@media (max-width:1000px){
+  .xw{grid-template-columns:minmax(0,1fr)}
+  .xzg{grid-template-columns:minmax(0,1fr)}
+  .f1{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .xmg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .xmg::-webkit-scrollbar{display:none}
+  .xm{flex:0 0 84%;scroll-snap-align:center}
+  .xseo .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  .xaside{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 12px;order:-1}
+  .xaside div{margin:0}
+  .xaside b{font-size:20px}
+  .xaside span{font-size:12.5px}
+}
+@media (max-width:720px){
+  .xp{grid-template-columns:minmax(0,1fr)}
+  .xp.cut{max-height:400px}
+  .xg{padding:22px 20px}
+  .xg li{font-size:15px}
+  .xway{padding:24px 20px}
+  .xmt{grid-template-columns:minmax(0,1fr) 100px;grid-template-rows:210px}
+  .xmt img{height:210px}
+  .xrg{grid-template-columns:minmax(0,1fr);gap:12px}
+  .xbody.cut{max-height:560px}
+  .xzs{gap:8px}
+  .xzs div{padding:16px 6px}
+  .xzs b{font-size:18px}
+  .xzs span{font-size:12.5px;line-height:1.25}
+  .xzo{padding:20px 16px}
+  .xml{padding:18px 16px}
+  .xml ul{column-gap:14px}
+  .xml li{align-items:flex-start;font-size:13.5px}
+  .xml li i{margin-top:6px}
+  .xnf{flex-direction:column;align-items:flex-start;padding:24px}
+  .f1 > div:first-child{grid-column:1/-1}
+  .f2{grid-template-columns:minmax(0,1fr)}
+  .foot{padding-bottom:100px}
+}
 @media (prefers-reduced-motion:reduce){.marq,.okr,.cue b::after{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.4 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.2-15.4c.3-1.3-.5-1.9-1.4-1.5zM8.8 14.3l9.4-5.9c.5-.3.9-.1.5.2l-8 7.2-.3 3.4z"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3.6 7.6h7.2v1.8H8.4zm0 3.3h4.8v1.8H8.4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+</svg>
 <header class="head" data-head>
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Сантехник Рядом</a>
@@ -263,7 +458,7 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
         <p class="kick">Этап 3. Каркас</p>
         <h2>Инсталляция под подвесной унитаз</h2>
         <p>Ставим каркас строго по уровню и выводим трубы под будущую плитку, чтобы её не пришлось резать заново.</p>
-        <span class="chip">Монтаж инсталляции от 2 000 ₽</span>
+        <span class="chip">Инсталляция с унитазом от 5 500 ₽</span>
       </div>
       <div class="say s4">
         <p class="kick">Этап 4. Плитка</p>
@@ -306,7 +501,7 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
         <ul><li>Полипропилен на пайке, без скруток</li><li>Опрессовка до того, как закроют стены</li></ul>
       </div>
       <div class="side s3">
-        <p class="price">от 2 000 ₽<small>монтаж инсталляции</small></p>
+        <p class="price">от 5 500 ₽<small>инсталляция с подвесным унитазом</small></p>
         <ul><li>Крепим к несущей стене</li><li>Высоту чаши подбираем под ваш рост</li></ul>
       </div>
       <div class="side s4">
@@ -358,45 +553,207 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
     <div class="num"><b data-count="24">24<small>часа</small></b><p>принимаем заявки, в праздники тоже</p></div>
   </div>
 </section>
+</div>
 
-<section class="revs">
+<section class="xs dk" id="ceny">
+  <div class="wrap">
+    <h2>Цены на услуги сантехника</h2>
+    <p class="lead">Это цена работы. Материалы оплачиваются отдельно, а точную сумму мастер называет после осмотра, до начала работ.</p>
+    <div class="xp cut" id="xp">
+    <div class="xg"><h3>Смесители</h3><ul><li><span>Замена смесителя на кухне или в ванной</span><b>от 900 ₽</b></li><li><span>Смеситель с гигиеническим душем</span><b>от 1 500 ₽</b></li><li><span>Замена картриджа или кран-буксы</span><b>от 600 ₽</b></li><li><span>Замена гибкой подводки</span><b>от 500 ₽</b></li></ul></div>
+        <div class="xg"><h3>Засоры</h3><ul><li><span>Засор раковины или ванны</span><b>от 790 ₽</b></li><li><span>Засор унитаза</span><b>от 990 ₽</b></li><li><span>Засор на лежаке в квартире</span><b>от 1 290 ₽</b></li><li><span>Чистка сифона</span><b>от 500 ₽</b></li></ul></div>
+        <div class="xg"><h3>Унитаз и инсталляция</h3><ul><li><span>Установка напольного унитаза</span><b>от 2 000 ₽</b></li><li><span>Инсталляция с подвесным унитазом</span><b>от 5 500 ₽</b></li><li><span>Ремонт бачка</span><b>от 790 ₽</b></li><li><span>Замена гофры</span><b>от 700 ₽</b></li></ul></div>
+        <div class="xg"><h3>Трубы и счётчики</h3><ul><li><span>Замена труб водоснабжения, за точку</span><b>от 990 ₽</b></li><li><span>Замена канализационных труб, за точку</span><b>от 890 ₽</b></li><li><span>Замена стояка</span><b>от 4 500 ₽</b></li><li><span>Установка фильтров и счётчиков</span><b>от 1 200 ₽</b></li></ul></div>
+        <div class="xg"><h3>Протечки</h3><ul><li><span>Устранение протечки соединения</span><b>от 490 ₽</b></li><li><span>Замена крана на вводе</span><b>от 1 200 ₽</b></li><li><span>Замена прокладок и уплотнений</span><b>от 490 ₽</b></li><li><span>Герметизация ванны или поддона</span><b>от 900 ₽</b></li></ul></div>
+        <div class="xg"><h3>Водонагреватели и канализация</h3><ul><li><span>Накопительный водонагреватель</span><b>от 2 500 ₽</b></li><li><span>Замена ТЭНа или анода</span><b>от 1 500 ₽</b></li><li><span>Механическая прочистка тросом</span><b>от 1 490 ₽</b></li><li><span>Гидродинамическая прочистка</span><b>от 3 500 ₽</b></li></ul></div>
+    </div>
+    <div class="xmore"><button class="btn btn-light" type="button" aria-expanded="false" aria-controls="xp" data-xp-btn>Показать все цены</button></div>
+  </div>
+</section>
+
+<section class="xs pp" id="kak">
+  <div class="wrap">
+    <h2>Как вызвать мастера</h2>
+    <p class="lead">Выберите способ, который вам удобнее</p>
+    <div class="xw">
+      <div class="xway">
+        <h3>Заявка на сайте</h3>
+        <p>Оформите вызов через форму и получите</p>
+        <span class="xoff">скидку 10% на работу</span>
+        <a class="btn btn-ink" href="#zayavka">Оформить заявку</a>
+      </div>
+      <div class="xway">
+        <h3>Перезвоним сами</h3>
+        <p>Оставьте номер, оператор перезвонит за минуту и уточнит адрес</p>
+        <form data-lead novalidate>
+          <div class="row">
+            <input class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон">
+            <button class="btn btn-ink" type="submit">Жду звонка</button>
+          </div>
+          <label class="chk"><input type="checkbox"> <span>Согласен на обработку персональных данных по <a href="../docs/index.html#policy">политике</a></span></label>
+          <p data-msg aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="xway">
+        <h3>Позвоните или напишите</h3>
+        <a class="xbig" href="tel:+74950000000">+7 (495) 000-00-00</a>
+        <p>Круглосуточно, без выходных</p>
+        <div class="xmsg"><a class="tg" href="#" aria-label="Написать в Telegram"><svg class="xi"><use href="#i-tg"/></svg>Telegram</a><a class="mx" href="#" aria-label="Написать в MAX"><svg class="xi"><use href="#i-max"/></svg>MAX</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xs dk2" id="mastera">
+  <div class="wrap">
+    <h2>Мастера, которые к вам приедут</h2>
+    <p class="lead">В штате 24 сантехника. Новый мастер сначала работает в паре со старшим и только потом выезжает один.</p>
+    <div class="xmg">
+      <article class="xm">
+        <div class="xmt"><img src="../img/m-blue-s.webp" alt="Дмитрий Соколов в рабочей форме" loading="lazy"><div class="xms"><div><b>52</b><span>вызова за месяц</span></div><div><b>11</b><span>лет опыта</span></div></div></div>
+        <div class="xmb"><h3>Дмитрий Соколов</h3><div class="xmr"><span>Возраст</span>38 лет</div><div class="xmr"><span>Специализация</span>Сантехник-монтажник</div><p><span>О себе</span>Ставит инсталляции и разводит трубы в новостройках. До нас шесть лет работал в монтажной бригаде.</p></div>
+      </article>
+      <article class="xm">
+        <div class="xmt"><img src="../img/m-old-s.webp" alt="Виктор Ильин за работой" loading="lazy"><div class="xms"><div><b>31</b><span>вызов за месяц</span></div><div><b>30</b><span>лет опыта</span></div></div></div>
+        <div class="xmb"><h3>Виктор Ильин</h3><div class="xmr"><span>Возраст</span>57 лет</div><div class="xmr"><span>Специализация</span>Старший мастер</div><p><span>О себе</span>Двадцать лет проработал в обслуживании жилых домов. Берёт сложные случаи: старые стояки, чугун, дома без ремонта.</p></div>
+      </article>
+      <article class="xm">
+        <div class="xmt"><img src="../img/m-smile-s.webp" alt="Алексей Петров в комбинезоне" loading="lazy"><div class="xms"><div><b>64</b><span>вызова за месяц</span></div><div><b>9</b><span>лет опыта</span></div></div></div>
+        <div class="xmb"><h3>Алексей Петров</h3><div class="xmr"><span>Возраст</span>34 года</div><div class="xmr"><span>Специализация</span>Аварийный выезд</div><p><span>О себе</span>Выезжает на протечки и засоры, в том числе ночью. Всегда показывает, что сломалось, прежде чем менять.</p></div>
+      </article>
+    </div>
+    <div class="xmore"><a class="btn btn-light" href="#zayavka">Вызвать мастера</a></div>
+  </div>
+</section>
+
+<div class="light">
+<section class="revs xtop" id="otzyvy">
   <div class="wrap head2">
     <h2>Что пишут после ремонта</h2>
     <div class="score"><b>4,9</b>средняя оценка на Яндекс Картах</div>
   </div>
   <div class="marq">
-    <article class="rev"><p>Ночью потёк шланг под раковиной. Мастер приехал через 35 минут и поменял шланг. Цену сказали по телефону, такая и осталась.</p><footer>Ирина, Марьино</footer></article>
+    <article class="rev"><p>Ночью потёк шланг под раковиной. Мастер приехал через 35 минут и поменял шланг. Цену сказали по телефону, такая и осталась.</p><footer>Наталья, Братеево</footer></article>
     <article class="rev"><p>Засор в ванной не пробивался тросом из магазина. Мастер прочистил за полчаса и показал, где копился жир. Чек и гарантию оставил.</p><footer>Сергей, Хамовники</footer></article>
     <article class="rev"><p>Меняли смеситель на кухне. Привезли три модели на выбор, поставили аккуратно, мусор забрали с собой.</p><footer>Анна, Строгино</footer></article>
     <article class="rev"><p>Подвесной унитаз шатался. Подтянули крепления инсталляции и заменили прокладку, работы на час. Приехали в назначенное время.</p><footer>Олег, Химки</footer></article>
-    <article class="rev" aria-hidden="true"><p>Ночью потёк шланг под раковиной. Мастер приехал через 35 минут и поменял шланг. Цену сказали по телефону, такая и осталась.</p><footer>Ирина, Марьино</footer></article>
+    <article class="rev" aria-hidden="true"><p>Ночью потёк шланг под раковиной. Мастер приехал через 35 минут и поменял шланг. Цену сказали по телефону, такая и осталась.</p><footer>Наталья, Братеево</footer></article>
     <article class="rev" aria-hidden="true"><p>Засор в ванной не пробивался тросом из магазина. Мастер прочистил за полчаса и показал, где копился жир. Чек и гарантию оставил.</p><footer>Сергей, Хамовники</footer></article>
     <article class="rev" aria-hidden="true"><p>Меняли смеситель на кухне. Привезли три модели на выбор, поставили аккуратно, мусор забрали с собой.</p><footer>Анна, Строгино</footer></article>
     <article class="rev" aria-hidden="true"><p>Подвесной унитаз шатался. Подтянули крепления инсталляции и заменили прокладку, работы на час. Приехали в назначенное время.</p><footer>Олег, Химки</footer></article>
   </div>
+  <div class="wrap xrw" id="vse-otzyvy">
+    <div class="xrsum"><span class="xstars" aria-label="Оценка 4,9 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span>214 отзывов</span><a href="#otzyvy">Все отзывы на Яндекс Картах</a></div>
+    <div class="xrg">
+      <article class="xrv"><header><b>Ирина</b><span class="xstars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><time datetime="2026-12-12">12 дек 2026</time></header><small>Марьино</small><p>Потёк смеситель на кухне в воскресенье вечером. Мастер приехал минут через сорок и сразу сказал, что картридж менять нет смысла, проще поставить новый. Поставил за полчаса, старый забрал с собой.</p></article>
+      <article class="xrv"><header><b>Сергей</b><span class="xstars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><time datetime="2026-12-09">9 дек 2026</time></header><small>Тушино</small><p>Вызываю уже третий раз. Цену называют до работы, сверху ничего не добавляют. В последний раз меняли трубы под ванной.</p></article>
+      <article class="xrv"><header><b>Марина</b><span class="xstars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><time datetime="2026-12-04">4 дек 2026</time></header><small>Ясенево</small><p>Ставили подвесной унитаз с инсталляцией. Всё ровно, мусор за собой убрал. Акт и гарантийный талон оставил.</p></article>
+      <article class="xrv"><header><b>Андрей</b><span class="xstars" aria-label="4 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off-s"><use href="#i-star"/></svg></span><time datetime="2026-12-01">1 дек 2026</time></header><small>Люблино</small><p>Мастер опоздал минут на двадцать, но заранее позвонил. Засор пробил быстро и показал, что сидело в трубе. В целом доволен.</p></article>
+      <article class="xrv" hidden data-more-rv><header><b>Ольга</b><span class="xstars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><time datetime="2026-11-27">27 ноя 2026</time></header><small>Сокольники</small><p>Ночью сорвало подводку к унитазу. Трубку взяли сразу, через сорок минут вода была перекрыта, а подводка заменена. Спасибо.</p></article>
+      <article class="xrv" hidden data-more-rv><header><b>Николай</b><span class="xstars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><time datetime="2026-11-22">22 ноя 2026</time></header><small>Зеленоград</small><p>До нас ехали час, как и обещали по телефону. Поменяли бойлер, старый вынесли.</p></article>
+    </div>
+    <div class="xmore"><a class="btn btn-ink" href="#otzyvy">Оставить отзыв</a><button class="btn btn-line" type="button" data-more-btn>Показать ещё</button></div>
+  </div>
 </section>
 </div>
 
-<section class="where">
+<section class="xs dk2 xseo" id="o-nas">
   <div class="wrap">
-    <h2>Выезжаем во все округа Москвы и в ближнее Подмосковье</h2>
-    <p class="lead">У каждого округа своя страница с ценами и временем приезда, чтобы вас находили в Яндексе по своему району.</p>
+    <div>
+      <div class="xbody cut" id="seo-text">
+        <h2>Услуги сантехника в Москве</h2>
+        <p>Если в квартире течёт, не уходит вода или нужно поставить новую сантехнику, мастер приедет в день обращения. Выезд по Москве бесплатный, вы платите только за работу.</p>
+        <p>Цену мастер называет после осмотра и до начала работ. Если по ходу понадобится что-то ещё, он сначала скажет, сколько это стоит. После работы оставляем акт и гарантийный талон.</p>
+        <h3>Что делают наши мастера</h3>
+        <ul class="xdl">
+          <li><b>Установка сантехники</b>Унитазы напольные и подвесные, раковины, ванны, душевые кабины, смесители, полотенцесушители, фильтры для воды.</li>
+          <li><b>Замена старого оборудования</b>Снимаем старое и ставим новое. Каждое соединение проверяем под давлением.</li>
+          <li><b>Ремонт</b>Смесители, бачки, кран-буксы, подводка, сифоны. Если ремонт выйдет дороже замены, скажем об этом заранее.</li>
+          <li><b>Засоры и канализация</b>Прочищаем тросом или водой под давлением, от сифона до лежака в квартире.</li>
+          <li><b>Трубы и стояки</b>Меняем трубы водоснабжения и канализации, стояки, ставим краны на вводе, счётчики и фильтры.</li>
+          <li><b>Водонагреватели</b>Подключаем накопительные и проточные, чистим от накипи, меняем ТЭН и анод.</li>
+        </ul>
+        <figure><img src="../img/pipe-s.webp" alt="Мастер в перчатках меняет трубы водоснабжения" loading="lazy"><figcaption>Замена труб водоснабжения</figcaption></figure>
+        <figure><img src="../img/valve-s.webp" alt="Мастер затягивает запорный кран" loading="lazy"><figcaption>Замена запорного крана на вводе</figcaption></figure>
+        <h3>Как не заплатить сантехнику дважды</h3>
+        <ol class="xol">
+          <li>Узнайте цену до начала работ. Нормальный мастер называет её после осмотра и не меняет без вашего согласия.</li>
+          <li>Спросите, сколько стоит выезд. У нас он бесплатный, а некоторые берут деньги за приезд и отдельно за диагностику.</li>
+          <li>Не соглашайтесь на «примерно». Пусть мастер назовёт сумму за работу и за материалы по отдельности.</li>
+          <li>Попросите акт и гарантийный талон. Если мастер отказывается их оформить, это повод насторожиться.</li>
+          <li>Сохраните чек и наш номер. Если снова потечёт, приедем по гарантии бесплатно.</li>
+        </ol>
+        <h3>Если это случилось прямо сейчас</h3>
+        <div class="xsit">
+          <h4>Течёт смеситель или труба</h4><p>Перекройте воду краном на вводе и оставьте заявку. Мастер заменит прокладки, подтянет соединения или поставит новый смеситель. Обычно это занимает от двадцати минут.</p>
+          <h4>Не уходит вода</h4><p>Бытовая химия справляется с лёгким засором, а с плотным может сделать хуже. Мастер прочистит трубу тросом и проверит, нет ли засора дальше по лежаку.</p>
+          <h4>Пора менять трубы или стояк</h4><p>Если старые трубы текут каждый месяц, дешевле заменить участок целиком. Ставим полипропилен или металлопласт, стояк меняем за один день.</p>
+          <h4>Ремонт в новостройке</h4><p>Разведём трубы по комнатам, соберём коллекторный шкаф, поставим счётчики и сантехнику. Можно на черновой отделке, можно после чистовой.</p>
+          <h4>Другой мастер сделал плохо</h4><p>Перекошенный унитаз, течь в соединениях, слабый слив: проверим все узлы и переделаем с гарантией.</p>
+        </div>
+        <p style="margin-top:18px">Если что-то из этого про вас, позвоните или оставьте номер. Ближайший свободный мастер приедет примерно через 40 минут.</p>
+      </div>
+      <button class="btn btn-line xtog" type="button" aria-expanded="false" aria-controls="seo-text" data-seo-btn>Читать полностью</button>
+    </div>
+    <aside class="xaside" aria-label="Цифры компании">
+      <div><b>2 300+</b><span>выездов за 2026 год</span></div>
+      <div><b>24</b><span>мастера в штате</span></div>
+      <div><b>40 мин</b><span>среднее время приезда</span></div>
+    </aside>
   </div>
-  <div class="okr" aria-hidden="true"><span>ЦАО <i>•</i> САО <i>•</i> СВАО <i>•</i> ВАО <i>•</i> ЮВАО <i>•</i> ЮАО <i>•</i></span><span>ЦАО <i>•</i> САО <i>•</i> СВАО <i>•</i> ВАО <i>•</i> ЮВАО <i>•</i> ЮАО <i>•</i></span></div>
-  <div class="okr r" aria-hidden="true"><span>ЮЗАО <i>•</i> ЗАО <i>•</i> СЗАО <i>•</i> Зеленоград <i>•</i> Новая Москва <i>•</i></span><span>ЮЗАО <i>•</i> ЗАО <i>•</i> СЗАО <i>•</i> Зеленоград <i>•</i> Новая Москва <i>•</i></span></div>
 </section>
 
 <div class="light">
-<section class="faq wrap">
+<section class="faq wrap" id="voprosy">
   <h2>Частые вопросы</h2>
   <div>
-    <details><summary>Сколько стоит вызов сантехника?</summary><p>Выезд и осмотр бесплатные, если вы соглашаетесь на ремонт. Если отказались после осмотра, платите только за выезд, 500 ₽. Сумму за работу мастер называет до начала.</p></details>
-    <details><summary>Можно вызвать ночью?</summary><p>Да. Заявки принимаем круглосуточно, мастера дежурят ночью в каждом округе. Ночью цена работ та же, без наценки.</p></details>
+    <details><summary>Как быстро приедет сантехник?</summary><p>Ближайший свободный мастер обычно приезжает за 40 минут. В Зеленоград и Новую Москву дорога занимает около часа.</p></details>
+    <details><summary>Сколько стоит вызов?</summary><p>Выезд бесплатный. Вы платите только за работу, цены начинаются от 490 ₽. Материалы мастер может привезти с собой или использовать ваши.</p></details>
+    <details><summary>Есть ли гарантия?</summary><p>Да, от 12 месяцев до трёх лет в зависимости от работы. Срок прописан в договоре, гарантийный талон оставляем вместе с актом.</p></details>
+    <details><summary>Вы работаете по договору?</summary><p>Да. Для квартир достаточно акта выполненных работ, с организациями заключаем договор и выставляем счёт.</p></details>
+    <details><summary>Можно вызвать мастера ночью или в выходной?</summary><p>Можно. Заявки принимаем круглосуточно, ночной выезд стоит столько же, сколько дневной.</p></details>
+    <details><summary>Нужно заменить только деталь, а не весь прибор. Поможете?</summary><p>Меняем картриджи, кран-буксы, прокладки, сифоны, арматуру бачка. Если нужной детали нет, предложим заменить прибор и заранее скажем цену.</p></details>
     <details><summary>Мастер привезёт запчасти?</summary><p>Ходовые детали в машине: шланги, сифоны, краны, прокладки, картриджи для смесителей. Если нужна редкая деталь, привезём в тот же день.</p></details>
-    <details><summary>Какая гарантия?</summary><p>12 месяцев на работу, это прописано в договоре. На детали гарантия производителя. Если что-то потекло снова, приедем бесплатно.</p></details>
+    <details><summary>Можно справиться самому?</summary><p>Подтянуть гайку или прочистить сифон можно и самому. Если течёт из стены, вода прибывает или засор вернулся на следующий день, лучше не ждать.</p></details>
+    <details><summary>Работаете с юридическими лицами?</summary><p>Да, обслуживаем офисы, магазины и кафе. Оплата по счёту, закрывающие документы оформляем.</p></details>
+    <details><summary>Выезжаете в Подмосковье?</summary><p>Да, в ближнее Подмосковье. Время приезда и стоимость дороги оператор назовёт по телефону.</p></details>
   </div>
 </section>
 </div>
+
+<section class="where" id="rayony">
+  <div class="wrap">
+    <h2>Выезжаем во все округа Москвы и в ближнее Подмосковье</h2>
+    <p class="lead">Найдите свою станцию метро или округ.</p>
+  </div>
+  <div class="okr" aria-hidden="true"><span>ЦАО <i>•</i> САО <i>•</i> СВАО <i>•</i> ВАО <i>•</i> ЮВАО <i>•</i> ЮАО <i>•</i></span><span>ЦАО <i>•</i> САО <i>•</i> СВАО <i>•</i> ВАО <i>•</i> ЮВАО <i>•</i> ЮАО <i>•</i></span></div>
+  <div class="okr r" aria-hidden="true"><span>ЮЗАО <i>•</i> ЗАО <i>•</i> СЗАО <i>•</i> Зеленоград <i>•</i> Новая Москва <i>•</i></span><span>ЮЗАО <i>•</i> ЗАО <i>•</i> СЗАО <i>•</i> Зеленоград <i>•</i> Новая Москва <i>•</i></span></div>
+  <div class="wrap xz">
+    <div class="xzs">
+      <div><b>11</b><span>округов Москвы</span></div>
+      <div><b>40 мин</b><span>среднее время приезда</span></div>
+      <div><b>24/7</b><span>принимаем заявки</span></div>
+    </div>
+    <div class="xzg">
+      <div class="xzo">
+        <h3>Округа</h3>
+        <div class="xchips"><span>ЦАО <em>от 40 мин</em></span><span>САО <em>от 40 мин</em></span><span>СВАО <em>от 40 мин</em></span><span>ВАО <em>от 40 мин</em></span><span>ЮВАО <em>от 40 мин</em></span><span>ЮАО <em>от 40 мин</em></span><span>ЮЗАО <em>от 40 мин</em></span><span>ЗАО <em>от 40 мин</em></span><span>СЗАО <em>от 40 мин</em></span><span>Зеленоград <em>от 60 мин</em></span><span>Новая Москва <em>от 60 мин</em></span></div>
+        <h3 class="sub">Ближнее Подмосковье</h3>
+        <div class="xchips"><span>Балашиха</span><span>Химки</span><span>Мытищи</span><span>Королёв</span><span>Люберцы</span><span>Котельники</span><span>Реутов</span><span>Красногорск</span><span>Одинцово</span><span>Долгопрудный</span><span>Видное</span><span>Дзержинский</span></div>
+        <p class="xn">В Подмосковье мастер едет от 60 минут, цену дороги назовёт оператор.</p>
+      </div>
+      <div>
+        <input class="xsearch" type="search" placeholder="Поиск станции метро" aria-label="Поиск станции метро" data-msearch>
+        <div class="xlines" data-lines></div>
+        <div class="xml"><small data-mcount></small><div class="xscr" data-lenis-prevent><ul data-mlist></ul></div></div>
+      </div>
+    </div>
+    <div class="xnf">
+      <div><h3>Не нашли свою станцию?</h3><p>Позвоните, скажем, сколько ехать до вас. Выезд бесплатный.</p></div>
+      <a class="btn btn-light" href="tel:+74950000000"><svg class="xi"><use href="#i-phone"/></svg>+7 (495) 000-00-00</a>
+    </div>
+  </div>
+</section>
 
 <section class="final" id="zayavka">
   <video data-loop muted loop playsinline preload="none" poster="../img/drip-poster.jpg"><source src="../img/drip.mp4" type="video/mp4"></video>
@@ -421,12 +778,23 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="podval">
   <div class="wrap">
-    <span>Сантехник Рядом, ООО «Пример», ИНН 0000000000</span>
-    <span><a href="../docs/index.html#policy">Политика конфиденциальности</a></span>
-    <span><a href="../docs/index.html#soglasie">Согласие на обработку данных</a></span>
-    <span>Макет на тестовых данных: название, цены, отзывы и телефон заменим на настоящие.</span>
+    <div class="f1">
+      <div>
+        <a class="logo" href="#top"><i></i>Сантехник Рядом</a>
+        <p class="pay">Оплата наличными, картой, по СБП или по счёту для организаций.</p>
+      </div>
+      <div><h4>Услуги</h4><ul><li><a href="#ceny">Устранение протечек</a></li><li><a href="#ceny">Замена смесителя</a></li><li><a href="#ceny">Устранение засоров</a></li><li><a href="#ceny">Замена труб</a></li><li><a href="#ceny">Прочистка канализации</a></li></ul></div>
+      <div><h4>Ещё услуги</h4><ul><li><a href="#ceny">Унитаз и инсталляция</a></li><li><a href="#ceny">Водонагреватель</a></li><li><a href="#ceny">Счётчики и фильтры</a></li><li><a href="#rayony">Районы выезда</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="#mastera">Мастера</a></li><li><a href="#otzyvy">Отзывы</a></li><li><a href="#voprosy">Вопросы и ответы</a></li><li><a href="../docs/index.html#policy">Политика конфиденциальности</a></li><li><a href="../docs/index.html#soglasie">Согласие на обработку данных</a></li></ul></div>
+    </div>
+    <div class="f2">
+      <div>© 2026 ООО «Пример»<br>Москва, ул. Примерная, д. 1<br>ИНН 0000000000, ОГРН 0000000000000</div>
+      <div><small>Круглосуточно, без выходных</small><br><a class="big" href="tel:+74950000000">+7 (495) 000-00-00</a><br><a href="mailto:info@example.ru">info@example.ru</a></div>
+      <div class="soc"><a href="#" aria-label="Telegram"><svg class="xi"><use href="#i-tg"/></svg></a><a href="#" aria-label="MAX"><svg class="xi"><use href="#i-max"/></svg></a></div>
+    </div>
+    <p class="f3">Оставляя заявку, вы соглашаетесь с <a href="../docs/index.html#policy">Политикой конфиденциальности</a> и даёте <a href="../docs/index.html#soglasie">Согласие на обработку персональных данных</a>. Макет на тестовых данных: название, цены, мастера, отзывы и телефон заменим на настоящие.</p>
   </div>
 </footer>
 <div class="dock">
@@ -538,6 +906,92 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
   addEventListener('load', () => ScrollTrigger.refresh());
   const back = document.querySelector('a[href="../index.html"]');
   if (back) { back.style.left = 'auto'; back.style.right = '12px'; }
+})();
+</script>
+<script>
+(() => {
+  const refresh = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+
+  // Прайс и длинный текст: развернуть и свернуть
+  const toggle = (btn, closed, opened, jump) => {
+    const box = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => {
+      const open = box.classList.toggle('cut') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? opened : closed;
+      refresh();
+      if (!open && jump) box.scrollIntoView({ block: 'start' });
+    });
+  };
+  const pb = document.querySelector('[data-xp-btn]');
+  if (pb) toggle(pb, 'Показать все цены', 'Свернуть', true);
+  const sb = document.querySelector('[data-seo-btn]');
+  if (sb) toggle(sb, 'Читать полностью', 'Свернуть', true);
+
+  // Отзывы: показать ещё
+  const more = document.querySelector('[data-more-btn]');
+  if (more) more.addEventListener('click', () => {
+    document.querySelectorAll('[data-more-rv]').forEach((r) => { r.hidden = false; });
+    more.remove();
+    refresh();
+  });
+
+  // Заголовки новых блоков появляются так же, как у прежних
+  if (window.gsap && window.ScrollTrigger && !document.documentElement.classList.contains('static')) {
+    gsap.utils.toArray('.xs h2').forEach((h) => {
+      gsap.from(h, { y: 60, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+  }
+
+  // Станции метро: выбор линии и поиск
+  const L = [
+    ['1', 'Сокольническая', '#E42313', '#fff', 'Бульвар Рокоссовского|Черкизовская|Преображенская площадь|Сокольники|Красносельская|Комсомольская|Красные Ворота|Чистые пруды|Лубянка|Охотный Ряд|Библиотека имени Ленина|Кропоткинская|Парк культуры|Фрунзенская|Спортивная|Воробьёвы горы|Университет|Проспект Вернадского|Юго-Западная|Тропарёво|Румянцево|Саларьево|Филатов Луг|Прокшино|Ольховая|Коммунарка|Потапово'],
+    ['2', 'Замоскворецкая', '#4BAF4F', '#fff', 'Ховрино|Беломорская|Речной вокзал|Водный стадион|Войковская|Сокол|Аэропорт|Динамо|Белорусская|Маяковская|Тверская|Театральная|Новокузнецкая|Павелецкая|Автозаводская|Технопарк|Коломенская|Каширская|Кантемировская|Царицыно|Орехово|Домодедовская|Красногвардейская|Алма-Атинская'],
+    ['3', 'Арбатско-Покровская', '#0072BA', '#fff', 'Пятницкое шоссе|Митино|Волоколамская|Мякинино|Строгино|Крылатское|Молодёжная|Кунцевская|Славянский бульвар|Парк Победы|Киевская|Смоленская|Арбатская|Площадь Революции|Курская|Бауманская|Электрозаводская|Семёновская|Партизанская|Измайловская|Первомайская|Щёлковская'],
+    ['4', 'Филёвская', '#1EBCEF', '#1E2328', 'Александровский сад|Арбатская|Смоленская|Киевская|Выставочная|Международная|Студенческая|Кутузовская|Фили|Багратионовская|Филёвский парк|Пионерская|Кунцевская'],
+    ['5', 'Кольцевая', '#915133', '#fff', 'Парк культуры|Октябрьская|Добрынинская|Павелецкая|Таганская|Курская|Комсомольская|Проспект Мира|Новослободская|Белорусская|Краснопресненская|Киевская'],
+    ['6', 'Калужско-Рижская', '#F07E24', '#1E2328', 'Медведково|Бабушкинская|Свиблово|Ботанический сад|ВДНХ|Алексеевская|Рижская|Проспект Мира|Сухаревская|Тургеневская|Китай-город|Третьяковская|Октябрьская|Шаболовская|Ленинский проспект|Академическая|Профсоюзная|Новые Черёмушки|Калужская|Беляево|Коньково|Тёплый Стан|Ясенево|Новоясеневская'],
+    ['7', 'Таганско-Краснопресненская', '#943E90', '#fff', 'Планерная|Сходненская|Тушинская|Спартак|Щукинская|Октябрьское Поле|Полежаевская|Беговая|Улица 1905 года|Баррикадная|Пушкинская|Кузнецкий Мост|Китай-город|Таганская|Пролетарская|Волгоградский проспект|Текстильщики|Кузьминки|Рязанский проспект|Выхино|Лермонтовский проспект|Жулебино|Котельники'],
+    ['8', 'Калининская', '#FFCD1C', '#1E2328', 'Новокосино|Новогиреево|Перово|Шоссе Энтузиастов|Авиамоторная|Площадь Ильича|Марксистская|Третьяковская'],
+    ['8А', 'Солнцевская', '#FFCD1C', '#1E2328', 'Деловой центр|Парк Победы|Минская|Ломоносовский проспект|Раменки|Мичуринский проспект|Озёрная|Говорово|Солнцево|Боровское шоссе|Новопеределкино|Рассказовка|Пыхтино|Аэропорт Внуково'],
+    ['9', 'Серпуховско-Тимирязевская', '#ADACAC', '#1E2328', 'Алтуфьево|Бибирево|Отрадное|Владыкино|Петровско-Разумовская|Тимирязевская|Дмитровская|Савёловская|Менделеевская|Цветной бульвар|Чеховская|Боровицкая|Полянка|Серпуховская|Тульская|Нагатинская|Нагорная|Нахимовский проспект|Севастопольская|Чертановская|Южная|Пражская|Улица Академика Янгеля|Аннино|Бульвар Дмитрия Донского'],
+    ['10', 'Люблинско-Дмитровская', '#BED12C', '#1E2328', 'Физтех|Лианозово|Яхромская|Селигерская|Верхние Лихоборы|Окружная|Петровско-Разумовская|Фонвизинская|Бутырская|Марьина Роща|Достоевская|Трубная|Сретенский бульвар|Чкаловская|Римская|Крестьянская Застава|Дубровка|Кожуховская|Печатники|Волжская|Люблино|Братиславская|Марьино|Борисово|Шипиловская|Зябликово'],
+    ['11', 'Большая кольцевая', '#82C0C0', '#1E2328', 'Деловой центр|Шелепиха|Хорошёвская|ЦСКА|Петровский парк|Савёловская|Марьина Роща|Рижская|Сокольники|Электрозаводская|Лефортово|Авиамоторная|Нижегородская|Текстильщики|Печатники|Нагатинский Затон|Кленовый бульвар|Каширская|Варшавская|Каховская|Зюзино|Воронцовская|Новаторская|Проспект Вернадского|Мичуринский проспект|Аминьевская|Давыдково|Кунцевская|Терехово|Мнёвники|Народное Ополчение'],
+    ['12', 'Бутовская', '#A1B3D4', '#1E2328', 'Битцевский парк|Лесопарковая|Улица Старокачаловская|Улица Скобелевская|Бульвар Адмирала Ушакова|Улица Горчакова|Бунинская аллея'],
+    ['15', 'Некрасовская', '#DE64A1', '#fff', 'Нижегородская|Стахановская|Окская|Юго-Восточная|Косино|Улица Дмитриевского|Лухмановская|Некрасовка'],
+    ['16', 'Троицкая', '#03795F', '#fff', 'Новаторская|Университет дружбы народов|Генерала Тюленева|Тютчевская|Корниловская|Коммунарка|Новомосковская'],
+  ];
+  const byName = new Map();
+  L.forEach(([, , color, , list]) => list.split('|').forEach((s) => {
+    if (!byName.has(s)) byName.set(s, []);
+    byName.get(s).push(color);
+  }));
+  const linesBox = document.querySelector('[data-lines]');
+  const listBox = document.querySelector('[data-mlist]');
+  const countBox = document.querySelector('[data-mcount]');
+  const search = document.querySelector('[data-msearch]');
+  let cur = '1';
+  const dots = (s) => [...new Set(byName.get(s))].map((c) => `<i style="background:${c}"></i>`).join('');
+  const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
+  const draw = () => {
+    const q = norm(search.value.trim());
+    const names = q
+      ? [...byName.keys()].filter((s) => norm(s).includes(q)).sort((a, b) => a.localeCompare(b, 'ru'))
+      : L.find((l) => l[0] === cur)[4].split('|');
+    linesBox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.id === cur)));
+    countBox.textContent = names.length ? `Найдено станций: ${names.length}` : 'Такой станции нет в списке. Позвоните, подскажем.';
+    listBox.innerHTML = names.map((s) => `<li>${dots(s)}${s}</li>`).join('');
+  };
+  linesBox.innerHTML = L.map(([id, name, color, fg]) => `<button type="button" data-id="${id}" style="--c:${color};--fg:${fg}"><i style="background:${color}"></i>${name}</button>`).join('');
+  linesBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    cur = b.dataset.id;
+    search.value = '';
+    draw();
+  });
+  search.addEventListener('input', draw);
+  draw();
 })();
 </script>
 </body>
