@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варианты сайта сантехников</title>
+<meta name="claude:search" content="Страница выбора из четырёх вариантов сайта службы сантехников в Москве. Для каждого варианта показан первый экран на компьютере и на телефоне и кнопка, которая открывает сайт целиком. Светлый, тёмный, яркий по примеру клиента и ночной с полётом камеры в квартиру при прокрутке, макет на тестовых данных.">
+<link rel="stylesheet" href="fonts/a.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f2f0,#121416);--ink:light-dark(#15181b,#eef0ee);--ink2:light-dark(#5b6268,#a3aab0);--card:light-dark(#ffffff,#1c2023);--line:light-dark(#dcdfdd,#2b3034);--btn:light-dark(#15181b,#eef0ee);--btnink:light-dark(#f4f5f3,#15181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Wix Madefor Text",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;height:72px}
+.mark{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 225deg,#c8361f 0 50%,#1f5fbf 0 100%);box-shadow:inset 0 0 0 3px var(--card);outline:1.5px solid var(--ink);flex:none}
+.brand{font:650 18px/1 "Wix Madefor Display",system-ui,sans-serif}
+.full{margin-left:auto;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
+.full[hidden]{display:none}
+h1{font:700 clamp(36px,6vw,52px)/1.05 "Wix Madefor Display",system-ui,sans-serif;letter-spacing:-.02em;margin:28px 0 40px}
+.v{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:40px 0;border-top:1px solid var(--line)}
+.n{font:700 96px/.9 "Wix Madefor Display",system-ui,sans-serif;letter-spacing:-.04em}
+.side{display:flex;flex-direction:column;gap:24px}
+.go{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border-radius:14px;background:var(--btn);color:var(--btnink);font-weight:650;text-decoration:none;white-space:nowrap}
+.go:focus-visible,.full:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.shots{display:block;position:relative;padding:0 96px 48px 0}
+.pc{border-radius:14px;box-shadow:0 30px 60px -30px rgba(10,12,14,.45),0 0 0 1px var(--line);width:100%;height:auto;aspect-ratio:16/10}
+.tel{position:absolute;right:0;bottom:0;width:210px;height:auto;border-radius:26px;border:6px solid #15181b;box-shadow:0 30px 50px -20px rgba(10,12,14,.55);aspect-ratio:390/844;object-fit:cover;object-position:top}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink2);font-size:14px}
+@media(max-width:860px){
+  .v{grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}
+  .side{flex-direction:row;align-items:center;justify-content:space-between}
+  .n{font-size:64px}
+  .shots{padding:0 64px 56px 0}
+  .tel{width:100px;border-width:4px;border-radius:16px}
+  .side .go{order:2}
+}
+@media(prefers-reduced-motion:no-preference){.go,.full{transition:transform .2s cubic-bezier(.22,1,.36,1)}.go:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand">Сантехник Рядом</span>
+    <button class="full" id="full" type="button" hidden>На весь экран</button>
+  </header>
+
+  <h1>Варианты сайта</h1>
+
+  <main id="list"></main>
+
+  <footer>Макет на тестовых данных: название, телефон, мастера и отзывы заменим на настоящие.</footer>
+</div>
+
+<script>
+{
+  const items = [
+    { id: 'a', n: 1, alt: 'светлый' },
+    { id: 'b', n: 2, alt: 'тёмный' },
+    { id: 'c', n: 3, alt: 'по примеру клиента' },
+    { id: 'd', n: '4А', alt: 'ванная собирается из бетона', lazy: true },
+    { id: 'e', n: '4Б', alt: 'смеситель в разборе', lazy: true },
+  ];
+  document.getElementById('list').innerHTML = items.map((v) => `
+    <section class="v" aria-label="Вариант ${v.n}">
+      <div class="side">
+        <div class="n">${v.n}</div>
+        <a class="go" href="${v.id}/index.html#vybor">Открыть сайт ${v.n}</a>
+      </div>
+      <a class="shots" href="${v.id}/index.html#vybor" aria-label="Открыть сайт ${v.n}">
+        <img class="pc" src="shots/${v.id}-pc.webp" width="1200" height="750" alt="Вариант ${v.n}, ${v.alt}: первый экран на компьютере"${v.lazy || v.n > 1 ? ' loading="lazy"' : ''}>
+        <img class="tel" src="shots/${v.id}-tel.webp" width="390" height="844" alt="Вариант ${v.n} на телефоне" loading="lazy">
+      </a>
+    </section>`).join('');
+
+  const full = document.getElementById('full');
+  if (document.fullscreenEnabled) {
+    full.hidden = false;
+    full.addEventListener('click', () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => { full.hidden = true; });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      full.textContent = document.fullscreenElement ? 'Свернуть' : 'На весь экран';
+    });
+  }
+}
+</script>
+</body>
+</html>
